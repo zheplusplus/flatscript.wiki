@@ -423,21 +423,24 @@ Flatscript 以缩进 (处于行首的空白) 标记函数或分支语句的开�
 
 ## 名字导出
 
-常见于浏览器脚本中, 如果要让某个值挂接到全局空间, 需要导出该名字 (定义的名字均仅为当前文件空间可见)
+常见于浏览器脚本中, 如果要让某个值暴露到全局空间或暴露为模块接口, 需要导出该名字 (否则定义的名字均仅为当前文件空间可见)
 
+    export export_point: value
     export ident_a.ident_b.ident_c: value
 
-其中以点号相连的标识符序列 (称为导出点) 长度至少为 2, 即 `export global: xxx` 是错误的.
+导出点必须是标识符, 或点号连接起来的多个标识符. 如 `ab`, `ab.cd.ef` 都是合法的, 而 `ab['cd'].ef` 不合法.
 
 对比于属性设置, 导出语句会协助确保导出点的合法性. 生成的 Javascript 代码不是一个单一的赋值. 如
 
-    export window.util.strings.escape: escaping_func
+    export util.strings.escape: escaping_func
 
 所生成的代码将类似
 
-    window.util = window.util || {};
-    window.util.strings = window.util.strings || {};
-    window.util.strings.escape = escaping_func
+    $export.util = $export.util || {};
+    $export.util.strings = $export.util.strings || {};
+    $export.util.strings.escape = escaping_func
+
+其中 `$export` 将会根据情况设置为 `window` 或 `module.exports`.
 
 # 名字空间与查找
 
