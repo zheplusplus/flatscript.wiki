@@ -2,10 +2,10 @@
 
 语法
 
-    class CLASS_NAME: BASE_CLASS_NAME
+    class CLASS_NAME: BASE_CLASS
         CLASS_BODY
 
-其中 `CLASS_NAME` 为类名; 当类继承其它类时, `BASE_CLASS_NAME` 为基类名字标识符, 否则此基类名称连同前面的冒号都应省略; `CLASS_BODY` 为类体, 类体中的成员必须有相同的缩进. 类体只能包括构造函数定义和成员函数定义, 不能有成员/静态变量定义和嵌套的类定义.
+其中 `CLASS_NAME` 为类名; 当类继承其它类时, `BASE_CLASS` 为基类表达式, 否则此基类名称连同前面的冒号都应省略; `CLASS_BODY` 为类体, 类体中的成员必须有相同的缩进. 类体只能包括构造函数定义和成员函数定义, 不能有成员/静态变量定义和嵌套的类定义.
 
 ## 构造函数定义
 

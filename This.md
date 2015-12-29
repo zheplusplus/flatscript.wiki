@@ -12,7 +12,7 @@
 这些将被转换成与下面 Javascript 表达式对应等价的表达式
 
     this["prop"]
-    this["function"]
+    this['function']
 
 # `this` 引用范围
 
@@ -63,3 +63,5 @@
     }
 
 如果有嵌套的函数定义 (包括域级函数定义与多行 lambda 的互相嵌套), 那么内层函数中所引用的 `this` 对象将与外层函数引用的 `this` 对象不同.
+
+`this` 不能在全局空间中被使用.

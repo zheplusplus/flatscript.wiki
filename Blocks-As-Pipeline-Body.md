@@ -36,3 +36,20 @@
     list |:
         if $ % 3 != 0
             $result.push($)
+
+# 管道语句与管道中断
+
+当一个管道表达式直接作为一个语句时, 如以下例子中的后者
+
+    # this pipeline to `someList` is an pipeline expression right value
+    x: someList |:
+        console.log($ * 2)
+        $result.push($ * 2)
+
+    # this pipeline is a statement
+    someList |:
+        console.log($ * 2)
+
+该管道表达式会被以语句的方式编译. 区别是, 管道语句中允许使用 `return` 语句, 而管道表达式中不可.
+
+使用 `return` 语句后, 管道所在的函数会立即返回, 返回值是 `return` 之后的表达式.
