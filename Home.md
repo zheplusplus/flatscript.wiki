@@ -14,7 +14,7 @@
 
 在 Flatscript 源码目录下执行 `make` 来编译.
 
-编译之后, Flatscript 源码目录下将产生可执行二进制文件 **flatsc**.
+编译之后, Flatscript 源码目录下将产生可执行二进制文件 **flsc**.
 
 ### 选择编译器或 Python 版本
 
@@ -35,11 +35,9 @@
 
 # 运行程序
 
-Flatscript 可执行程序直接从标准输入读取源代码, 并将生成 Javascript 代码到标准输出. 生成的 Javascript 代码可以通过 node 来执行. 如
+Flatscript 可直接从标准输入读取源代码, 并将生成 Javascript 代码到标准输出. 生成的 Javascript 代码可以通过 node 来执行. 如
 
-    flatsc < source.stkn | node
-
-当然这样有个明显的缺点: 调试 Javascript 程序时无法对应 Flatscript 代码.
+    flsc < source.fls | node
 
 # 安装
 
@@ -47,10 +45,12 @@ Flatscript 可执行程序直接从标准输入读取源代码, 并将生成 Jav
 
     make install
 
-将生成的二进制文件安装到 ``/usr/bin`` 目录下. 若要修改安装路径, 使用
+将生成的二进制文件安装到 ``/usr/local/bin`` 目录下. 若要修改安装路径, 使用
 
     make install INSTALL_DIR=/path/to/install
 
 来指定安装目录.
 
-更详细的请查看[其他页面](https://github.com/neuront/flatscript/wiki/_pages)
+# 语言规范
+
+请查看[语言规范](./Language-Specification)页.

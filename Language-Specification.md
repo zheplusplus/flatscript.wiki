@@ -1,5 +1,3 @@
-警告: 目前 Flatscript 还在研发中, 缺乏一部分对应于 Javascript 对象的基本概念, 请勿用于生产环境中.
-
 # 注释
 
 ## 行末注释
@@ -13,13 +11,13 @@
 ## 语言关键字
 
     func ifnot if else return extern export typeof true false try catch throw
-    class this super ctor
+    class this super ctor break continue for
 
 ## 其它保留字
 
 * 任意的单个大写字母
 * 任意数量的连续下划线
-* `from raise finally with yield break continue for while ctor gen delete`
+* `from finally with yield while gen delete`
 
 # 表达式
 
@@ -42,6 +40,8 @@ Flatscript 支持的字面常量包括
 
 简单字面量的单目运算或简单字面量之间的双目运算将在编译期进行常量折叠. 如果发现不支持的运算将在编译时报错, 如整数与 bool 类型值进行减法运算等.
 
+简单字面量和它们经过算数运算, 比较运算, 逻辑运算得到的结果均为 **编译时可推导的**.
+
 ### 列表常量
 
 表示为方括号 [ 开始, 反方括号 ] 结束, 其中任意多个表达式, 每两个表达式之间用逗号隔开, 如 `[ 2, 3, 5, 7, 11, 13 ]`.
@@ -58,6 +58,12 @@ Flatscript 支持的字面常量包括
 ## 引用
 
 表达式中的标识符表示对一个值的引用.
+
+若标识符引用的是编译时可推导的, 则该标识符也视为编译时可推导的.
+
+## 正则表达式
+
+同 Javascript 中的正则表达式.
 
 ## 管道对象
 
@@ -193,6 +199,8 @@ Flatscript 提供了列表切片表达式, 在列表对象后方括号中放入 
 
 另参见[将语句块作为管道体](./Blocks-As-Pipeline-Body).
 
+当一个语句只含有一个管道时, 该管道为管道语句. 管道语句中可以使用 `return` 和 `break`.
+
 ## 函数调用
 
 将表达式实参列表附加在引用之后表示调用函数, 如
@@ -270,9 +278,9 @@ Flatscript 以缩进 (处于行首的空白) 标记函数或分支语句的开�
 
     func add(a, b)
         return a + b
-    write(add(10, 5))
+    console.log(add(10, 5))
 
-其中 `func add(a, b)` 是一个函数定义的开头, `return a + b` 为该定义的函数体中的语句. 而接下来的一句 `write(add(10, 5))` 缩进级别与 `func` 相同, 故不属于上述函数.
+其中 `func add(a, b)` 是一个函数定义的开头, `return a + b` 为该定义的函数体中的语句. 而接下来的一句 `console.log(add(10, 5))` 缩进级别与 `func` 相同, 故不属于上述函数.
 
 同一区块的语句缩进必须相同, 不能出现如下情况
 
@@ -348,16 +356,63 @@ Flatscript 以缩进 (处于行首的空白) 标记函数或分支语句的开�
 如果要表示在上述条件不满足时执行某些语句, 有如下写法
 
     if x < 0
-        write(0)
+        console.log(0)
     else
-        write(x)
+        console.log(x)
 
 这表示当分支条件成立时执行某些子句, 而不成立时执行另一些子句; 或者, 用如下写法
 
     ifnot x < 0
-        write(x)
+        console.log(x)
 
 这样表示分支条件不成立时执行某些子句 (这种形式不支持 `else` 分句).
+
+## 基于范围的循环
+
+基于一个数值范围的循环, 语法如
+
+    for NAME range BEGIN, END, STEP
+        LOOP_BODY
+
+其中 `for` 是关键字, 但 `range` 不是关键字. `NAME` 必须是一个标识符, 指出循环变量名, `BEGIN` 是起始值, `END` 是阈值, 达到或超过则循环终止, `STEP` 是步长, `LOOP_BODY` 为一个语句块.
+
+步长值 `STEP` 必须为一个可编译时推导的非零数值, 当其为正数时, `NAME` 对应的取值每次递增, 直到大于或等于 `END` 的值时循环结束; 当其为负数时, `NAME` 对应的值每次递减, 直到小于或等于 `END` 的值时循环结束.
+
+`BEGIN`, `STEP` 可以省略. 当 `range` 之后只有一个表达式时, 该表达式为 `END`, `BEGIN` 默认为 0; 当 `range` 之后只有两个表达式时, 它们依次是 `BEGIN` 和 `END`, `STEP` 默认取值为 1.
+
+如
+
+    for i range 10
+        console.log(i) # 0 ... 9
+
+    for i range 2, 10
+        console.log(i) # 2 ... 9
+
+    s: -1
+    for i range 10, 0, s
+        console.log(i) # 10 ... 1
+
+由于 `range` 并不是一个保留字, 在此语法中只起到标识作用, 故以下写法是合法的
+
+    range: 10
+    for i range range
+        console.log(i) # 0 ... 9
+
+## 循环控制
+
+使用 `break` 中断循环, 使用 `continue` 进行下一次循环. 这两种语句应该以单一关键字占一行的形式给出.
+
+如
+
+    for i range 10
+        if i % 3 = 0
+            continue
+        console.log(i)
+
+    ['ab', 'cd', 'efg', 'hij'] |:
+        if $.length = 3
+            console.log($)
+            break
 
 ## 异常处理
 
