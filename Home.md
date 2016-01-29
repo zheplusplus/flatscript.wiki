@@ -5,8 +5,6 @@
 编译所需的工具及库如下
 
 * Clang 3.2+ / GCC 4.7+ (或其它支持 C++ 2011 标准中 lambda, `std::unique_ptr`, move semantic, `nullptr`, `decltype` 的编译器)
-* flex 2.5.x (词法分析)
-* bison 2.4.x (语法分析)
 * GMP 5.x (高精度算术库, 用于字面常量折叠优化)
 * Python 2.7 (生成部分代码)
 

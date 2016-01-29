@@ -30,6 +30,14 @@
         ctor (name, speed) super (name)
             this.speed: speed
 
+## 初始化实例
+
+初始化 Flatscript 中定义的类型可以不使用前置星号 (在 Flatscript 中使用前置星号操作符替代 Javascript 中的 `new` 关键字). 并且建议这么做.
+
+如构造前面例子中的 `Bird` 实例
+
+    raven: Bird('Karas', 7)
+
 ## 成员函数定义
 
 成员函数定义与普通函数定义语法相同, 区别是, 在成员函数体内可以使用 `super` 函数调用, 即调用父类的成员函数.
