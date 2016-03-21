@@ -5,5 +5,5 @@ Flatscript 是一个将类似 Python 的自定义语言生成 Javascript 的编�
 阅读更多
 
 * [构建安装](./Build)
-* [异步生成的原理与限制](./Theory)
+* [异步生成的原理](./Theory)
 * [语言规范](./Language-Specification)

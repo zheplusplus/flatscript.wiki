@@ -52,10 +52,10 @@
 
     super['FUNCTION_NAME'](ARGUMENTS)
     super(ARGUMENTS) # super is not callable
-    x: super # super is not an expression
+    x: super # ERROR: super is not an expression
 
     # separate into two phases
-    y: super.FUNCTION_NAME # super is not an dictionary
+    y: super.FUNCTION_NAME # ERROR: super is not an object
     y(ARGUMENTS)
 
 一个完整的例子
