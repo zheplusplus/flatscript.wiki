@@ -22,7 +22,7 @@ The equivalent to `-i` is `--input-file`, while the equivalent to `-o` is `--out
 
 ## External or Pre-defined Symbols
 
-Unlike Javascript, Flatscript will check [name definition](./LangSpecs/NameDefinitionAndLookup) at compile-time. Any usage of undeclared name will cause a compile error.
+Unlike Javascript, Flatscript will check [name definition](./LangSpecs-NameDefinitionAndLookup) at compile-time. Any usage of undeclared name will cause a compile error.
 
 The fundamental Javascript classes such as `Array`, `String` and utilities like `console`, `eval` is pre-defined in Flatscript. However, browser objects or Node functions are not. If you are going to use them, you ought to declare them.
 
@@ -46,7 +46,7 @@ The equivalent to `-e` is `--externs`.
 
 As the browser simply merge several JS modules together, without the awareness of namespace, it is possible that two modules have a same name declared and got conflicted.
 
-Flatscript will hide all declaration in an anonymous function scope and you need to explicitly declare what name could be used in other module by using the [`export` statement](./LangSpecs/Export).
+Flatscript will hide all declaration in an anonymous function scope and you need to explicitly declare what name could be used in other module by using the [`export` statement](./LangSpecs-Export).
 
 In the browser environment, they are by default exported to window, as you write
 
@@ -67,7 +67,7 @@ The equivalent to `-p` is `--export-point`.
 
 ## Debug Level
 
-If you want some code that runs in the debug mode and eliminated at production, you could use the [`__debug__` macro](./LangSpecs/Macros).
+If you want some code that runs in the debug mode and eliminated at production, you could use the [`__debug__` macro](./LangSpecs-Macros).
 
 To change the value of `__debug__`, use `-D` with an integer
 
