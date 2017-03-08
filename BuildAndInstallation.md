@@ -1,6 +1,6 @@
 # Build and Installation
 
-## History
+## Installation
 
 The original Flatscript compiler was written in C++. After the fundamental functionalities of the language implemented, the self-hosting was started and now Flatscript is implemented in Flatscript itself.
 
@@ -49,3 +49,11 @@ Modules
 * `compiler.fls` compiling control and error output
 * `globals.fls` global configuration
 * `errors.fls` compiling error classes
+
+## NPM related
+
+Use
+
+    make npm
+
+to generate `package.json`.
