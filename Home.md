@@ -1,6 +1,16 @@
+# Guidence
+
+Flatscript is a language that generates Javascript and aims at making it easy to write asynchronous code in a synchronous way.
+
+The wiki topics includes
+
+* [Build and installation](./BuildAndInstallation)
+* [Compiler usage](./CompilerUsage)
+* [Language specification](./LangSpec)
+
 # 简介
 
-Flatscript 是一个将类似 Python 的自定义语言生成 Javascript 的编译器. 旨在使用同步语法生成 Javascript 的异步回调以避免
+Flatscript 是一个将类似 Python 的自定义语言生成 Javascript 的编译器. 旨在使用同步语法生成 Javascript 的异步回调.
 
 阅读更多
 
