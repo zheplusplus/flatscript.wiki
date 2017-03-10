@@ -6,7 +6,7 @@ The wiki topics includes
 
 * [Build and installation](./BuildAndInstallation)
 * [Compiler usage](./CompilerUsage)
-* [Language specification](./LangSpec)
+* [Language specification](./LangSpecs)
 
 # 简介
 
