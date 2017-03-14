@@ -17,7 +17,7 @@ Flatscript uses indentation to indicate blocks of code in scopes.
 
 For example, a typical `if`-`else` branch is written as
 
-    if some_predicate()
+    if some_predicate
         console.log('consequence')
     else
         console.log('alternative')
