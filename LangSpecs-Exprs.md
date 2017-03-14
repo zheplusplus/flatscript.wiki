@@ -243,3 +243,9 @@ A `typeof` expression is a `typeof` keyword preceding an expression, to obtain i
 
     typeof x
     typeof undefined
+
+## Wrapped Expression
+
+Any expression wrapped in a pair of `(` and `)`. For example
+
+    (a + b) * (c - d)
