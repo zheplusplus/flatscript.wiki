@@ -1,12 +1,12 @@
 # Guidence
 
-Flatscript is a language that generates Javascript and aims at making it easy to write asynchronous code in a synchronous way.
+Flatscript is a language that generates Javascript and aims at making it easy to write asynchronous code in a synchronous style.
 
 The wiki topics includes
 
 * [Build and installation](./BuildAndInstallation)
 * [Compiler usage](./CompilerUsage)
-* [Language specification](./LangSpecs)
+* [Language specification](./LangSpecs) (Under construction)
 
 # 简介
 
