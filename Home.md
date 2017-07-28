@@ -4,6 +4,7 @@ Flatscript is a language that generates Javascript and aims at making it easy to
 
 The wiki topics includes
 
+* [Beginner's Guide](./BeginnerGuide)
 * [Build and installation](./BuildAndInstallation)
 * [Compiler usage](./CompilerUsage)
 * [Language specification](./LangSpecs) (Under construction)
