@@ -65,7 +65,7 @@ The intermediate result looks like this
          .:.                                       :
           :........................................:
 
-Now we have 2 trees. The idea is that the asynchronous call goes to the present scope, and the variable definition goes the the function body of the generated callback. So the compiler will add the asynchronous call to the parent scope **as a statement**. Note that a call is an expression but a scope is a list of statements, so that we need to wrap it with a statement that contains only the call.
+Now we have 2 trees. The idea is that the asynchronous call goes to the present scope, and the name definition goes the the function body of the generated callback. So the compiler will add the asynchronous call to the parent scope **as a statement**. Note that a call is an expression but a scope is a list of statements, so that we need to wrap it with a statement that contains only the call.
 
 The situation will look like
 
@@ -101,7 +101,7 @@ Therefore after the call wrap itself and add the statement to the scope, it repl
                                                :
                                                :
 
-After that the compiling will go on and when the variable definition add itself to the "parent scope", it actually add itself to the function body.
+After that the compiling will go on and when the name definition add itself to the "parent scope", it actually add itself to the function body.
 
     scope
     |           <4>
