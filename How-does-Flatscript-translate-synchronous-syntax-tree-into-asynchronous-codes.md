@@ -1,4 +1,4 @@
-That Flatscript uses Javascript as its target language, does not mean the code is just translated into Javascript line by line, as we aim to deal with the difficulty of writing asynchronous codes, with the **Regular Asynchronous Call** syntax. This article is an explanation about how regular asynchronous calls are handled by the compiler.
+That Flatscript uses Javascript as its target language, does not mean the code is just translated into Javascript line by line, as we aim to deal with the difficulty of writing asynchronous codes, with the **Regular Asynchronous Call** syntax. This post is an explanation about how regular asynchronous calls are handled by the compiler.
 
 Let's start with code-generating with the syntax tree. Suppose we have the following code as a statement
 
